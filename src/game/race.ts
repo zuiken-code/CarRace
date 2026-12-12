@@ -5,7 +5,7 @@ export const HZ = 60
 export const DT = 1 / HZ
 export const MAX_TICKS = HZ * 60 * 30
 // 走行計算は m/s、表示は km/h。コースとリプレイで同じ上限を参照する。
-export const MAX_KMH = 120
+export const MAX_KMH = 100
 export const KMH_PER_MPS = 3.6
 export const KART = {
   maxSpeed: MAX_KMH / KMH_PER_MPS, acceleration: 7.2, braking: 9.1, grip: 12.1,
@@ -118,7 +118,7 @@ export class Race {
     this.offset = Math.round(this.offset * 1e8) / 1e8
     this.heading = Math.round(this.heading * 1e8) / 1e8
     this.lateral = Math.round(this.lateral * 1e8) / 1e8
-    this.speed = Math.round(this.speed * 1e8) / 1e8
+    this.speed = Math.min(KART.maxSpeed, Math.round(this.speed * 1e8) / 1e8)
     this.ticks++
     if (this.distance >= length) {
       this.distance -= length
