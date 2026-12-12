@@ -46,9 +46,9 @@ Node.js 24 と npm を使用します。別のPCにチェックアウトした�
 
 ## Cloudflare Workers
 
-プロジェクトのルートに `wrangler.jsonc` を配置しています。公開するときはWorkers Buildsのビルドを `npm run build`、デプロイを `npx wrangler deploy` とします。Worker名は `circuit-lab` です。静的ファイルは `dist` を使い、APIだけをWorkerで処理します。
+プロジェクトのルートに `wrangler.jsonc` を配置しています。公開するときはWorkers Buildsのビルドを `npm run build`、デプロイを `npx wrangler deploy` とします。Worker名は `racing` です。[公開ゲーム](https://racing.zuiken.workers.dev/) は workers.dev で配信します。静的ファイルは `dist` を使い、APIだけをWorkerで処理します。
 
-D1は `DB` バインディングを使います。Wranglerの自動プロビジョニングに対応した環境で、新規データベースを作成できる設定です。既存のD1に接続する場合は該当の `database_id` を指定します。初回のAPIアクセスでテーブルとインデックスが作成されます。未認証のランキングなので、自動走行による投稿は判別できません。
+ランキングには既存のD1データベース `racing-db` を `DB` バインディングで接続しています。別のアカウントに公開する場合は、`wrangler.jsonc` の `database_name` と `database_id` を自分のD1に合わせてください。初回のAPIアクセスでテーブルとインデックスが作成されます。未認証のランキングなので、自動走行による投稿は判別できません。
 
 - [Cloudflareの静的アセット設定](https://developers.cloudflare.com/workers/static-assets/binding/)
 - [WranglerのD1自動プロビジョニング](https://developers.cloudflare.com/changelog/post/2025-10-24-automatic-resource-provisioning/)

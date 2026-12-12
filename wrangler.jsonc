@@ -1,7 +1,8 @@
 {
-  "name": "circuit-lab",
+  "name": "racing",
+  "workers_dev": true,
   "main": "worker/index.ts",
   "compatibility_date": "2026-06-01",
   "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "racing-db", "database_id": "0cf58889-be02-48b8-8393-fa999495042b" }]
 }
