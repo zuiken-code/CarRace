@@ -1,0 +1,7 @@
+{
+  "name": "circuit-lab",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB" }]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "サーキット・ラボ",
+  "short_name": "Circuit Lab",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#090b0e",
+  "background_color": "#090b0e",
+  "icons": [{ "src": "/flag.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

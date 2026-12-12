@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>山道の描画テスト</title>
+<style>body{margin:0}canvas{display:block;width:100vw;height:100vh}nav{position:fixed;bottom:0;display:flex;gap:3px;z-index:1}button{font-size:13px}</style></head>
+<body>
+<canvas></canvas><nav></nav>
+<script type="module">
+  import { createRenderer } from '../src/scene/renderer.ts'
+  import { Race } from '../src/game/race.ts'
+  const canvas=document.querySelector('canvas')
+  const game=createRenderer(canvas,'mountain')
+  const car=new Race(false,'mountain')
+  await game.ready
+  for (const distance of [0,115,225,348,434,492,531,722,826,1150,1470,1610,1970,2342]) {
+    const button=document.createElement('button')
+    button.textContent=distance+' m'
+    button.onclick=()=>{car.distance=distance;game.draw(car,0,0xffd310)}
+    document.querySelector('nav').append(button)
+  }
+  game.draw(car,0,0xffd310)
+  window.addEventListener('pagehide',()=>game.dispose())
+</script>
+</body></html>
