@@ -5,7 +5,7 @@
   background:linear-gradient(90deg,#060a10a8,transparent 59%),linear-gradient(0deg,#030608a1,transparent 24%,transparent 83%,#05080b42);
   cursor:pointer;touch-action:none;
 }
-.topline,.mode,.tools,.course-info,.intro,.brand,.sheet-head,.actions,.actions>form,.right-hud,.pedals {display:flex;align-items:center}
+.topline,.mode,.tools,.course-info,.intro,.brand,.sheet-head,.right-hud,.pedals {display:flex;align-items:center}
 .topline {
   position:absolute;left:var(--pad);right:var(--edge);top:max(4.6vh,env(safe-area-inset-top));
   justify-content:space-between;
@@ -170,7 +170,7 @@
 .sheet-head h2 {font-size:clamp(18px,4vh,34px);display:flex;align-items:center;gap:.47em;letter-spacing:.05em}
 .sheet-head h2 .icon {color:var(--yellow)}
 .sheet-head>:last-child {margin-left:auto}
-.sheet-head small,.winner small {color:var(--yellow);letter-spacing:.13em;font-style:italic;font-weight:900;font-size:clamp(10px,2.1vh,20px)}
+.sheet-head small {color:var(--yellow);letter-spacing:.13em;font-style:italic;font-weight:900;font-size:clamp(10px,2.1vh,20px)}
 .list {overflow:auto;overscroll-behavior:contain;flex:1;min-height:105px;border-top:1px solid #fff3;touch-action:pan-y}
 .empty {display:flex;align-items:center;flex-direction:column;gap:1em;justify-content:center;font-size:var(--text);text-align:center;line-height:1.9;height:100%;color:#c2c6ce}
 .empty .icon {color:var(--yellow);font-size:4.2vh}
@@ -181,30 +181,55 @@
 .list strong {margin-left:auto}
 .list li:first-child {background:#ffd91112}
 .list li:first-child b,.list li:first-child strong {color:var(--yellow)}
-.analysis {display:grid;grid-template-columns:.9fr 1.1fr;flex:1;min-height:150px;gap:4vw}
-.lap-list,.telemetry {display:flex;flex-direction:column;justify-content:center;min-height:0}
-.lap-list>div {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;padding:0 1.4vw;height:13.6%;font-size:clamp(14px,3.6vh,32px)}
-.lap-list .winner {height:24%;background:var(--yellow);color:#0b0d10;margin-bottom:1vh;border-radius:5px;font-size:clamp(20px,5.65vh,52px)}
-.winner small {color:inherit;white-space:nowrap;letter-spacing:.04em}
+/* 完走タイムと登録操作を、画面上部の同じ帯にまとめる。 */
+.results {gap:clamp(10px,2.8vh,26px)}
+.record-bar {
+  --control:clamp(50px,10vh,78px);
+  display:flex;align-items:center;gap:2.5vw;flex:none;
+  padding:clamp(10px,2.6vh,22px) min(2vw,25px);
+  background:linear-gradient(105deg,#343020 0%,#1c2029 32%,#191d25 100%);
+  border:1px solid #ffffff24;border-left:5px solid var(--yellow);border-radius:9px
+}
+.winner {display:grid;gap:.4vh;line-height:1.1;font-style:italic}
+.winner small {font-weight:900;letter-spacing:.13em;font-size:clamp(11px,2.2vh,18px)}
+.winner strong {font-size:clamp(23px,min(4.4vw,8.4vh),54px);font-weight:950;color:var(--yellow);font-variant-numeric:tabular-nums}
+.registration {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.3vh min(1.6vw,20px);flex:1;min-width:0}
+.registration .register {
+  height:var(--control);gap:.55em;font-size:clamp(17px,min(2.4vw,4.9vh),27px);
+  padding:0 1.15em;letter-spacing:.02em;font-weight:900;box-shadow:0 3px #a17f00;
+}
+.registration input {
+  width:100%;min-width:0;height:var(--control);border-radius:7px;padding:0 .8em;
+  background:#070b12a1;border:1px solid #ffffff66;font-size:clamp(16px,3.2vh,22px);
+  -webkit-user-select:text;user-select:text
+}
+.registration input::placeholder {font-size:clamp(13px,1.75vw,18px);color:#ccd0d8}
+.registration input:focus {outline:2px solid var(--yellow);outline-offset:1px}
+.registration input[aria-invalid=true] {border-color:#ff9187}
+.registration [role=alert] {grid-column:1/-1;color:#ffaca3;font-size:var(--text)}
+.auto-status {display:flex;justify-content:space-between;align-items:center;gap:1vw;flex:1;min-height:var(--control);font-size:var(--text)}
+.auto-status [role=status] {display:grid;gap:.55vh}
+.auto-status strong {font-size:clamp(15px,min(2.35vw,4vh),24px);color:var(--yellow)}
+.auto-status [role=status] span {color:#e0e4eb}
+.auto-status .edit-name {min-height:42px}
+.analysis {display:grid;grid-template-columns:1.08fr 1fr;flex:1;min-height:155px;gap:3vw}
+.lap-list,.telemetry {display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
+.lap-list {grid-column:2;grid-row:1}
+.lap-list>div {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;padding:0 1vw;flex:1;font-size:clamp(14px,3.5vh,30px)}
+.lap-list .retry {margin-top:2.4vh;min-height:42px;font-size:clamp(15px,3.3vh,24px);height:clamp(42px,9vh,72px)}
 .lap-list span {font-size:.75em;letter-spacing:.08em}
 .fastest {color:var(--yellow)}
-.telemetry {align-items:center;background:#ffffff06;border:1px solid #ffffff1a;border-radius:8px;padding:1.6vh 1em;gap:1.3vh}
+.telemetry {grid-column:1;grid-row:1;align-items:center;background:#ffffff06;border:1px solid #ffffff1a;border-radius:8px;padding:1.6vh 1em;gap:1.3vh}
 .telemetry h3 {font-size:clamp(12px,2.45vh,22px)}
 .telemetry .map {min-height:0;width:100%;flex:1}
 .scale {width:95%;display:flex;align-items:center;gap:.72em;font-size:clamp(10px,2.1vh,17px);white-space:nowrap}
 .scale b {height:.54em;flex:1;background:linear-gradient(90deg,#fa3832,#ffec2c,#2ff854);border-radius:4px}
 .scale span {margin-left:1em}
-.actions,.actions>form {gap:1.2vw}
-.actions {justify-content:space-between}
-.actions>form {position:relative;flex:1}
-.actions strong {font-size:var(--text);color:var(--yellow)}
-.actions>form p {position:absolute;color:#ff9588;bottom:100%;font-size:clamp(11px,2vh,16px)}
-.actions input,.rename input {width:0;flex:1;height:clamp(40px,6.8vh,59px);background:#ffffff12;border:1px solid #ffffff40;padding:0 .87em;border-radius:6px;font-size:16px;font-weight:600;-webkit-user-select:text;user-select:text}
-.actions input::placeholder,.rename input::placeholder {color:#c9ccd3;font-size:clamp(11px,2.3vh,16px)}
+.rename input {height:clamp(40px,6.8vh,59px);background:#ffffff12;border:1px solid #ffffff40;padding:0 .87em;border-radius:6px;font-size:16px;font-weight:600;-webkit-user-select:text;user-select:text}
+.rename input::placeholder {color:#c9ccd3;font-size:clamp(11px,2.3vh,16px)}
 @media (max-height:390px) {
   .sheet {gap:3vh;padding-top:2.5vh;padding-bottom:max(env(safe-area-inset-bottom),3vh)}
   .glass,.primary {height:36px;padding-inline:1em}
-  .actions input {height:36px}
   .topline {top:3.5vh}
   .topline button,.right-hud button {height:40px}
   .right-hud .glass,.tools .glass.square {padding:0}
@@ -212,38 +237,37 @@
   .start {margin-top:6.7vh;height:clamp(39px,11vh,46px)}
   .course-info {bottom:3.7vh}
   .course-info small {margin-bottom:.3em}
-  .actions>form p {background:#16191e;bottom:108%}
 }
 @media (max-width:680px) {
   .brand span {font-size:12px}
   .sheet {padding-inline:var(--edge)}
   .sheet-head {gap:1em}
-  .actions button {font-size:12px;padding-inline:.75em}
   .analysis {gap:2vw}
-  .actions input {padding-inline:.45em}
-  .actions input::placeholder {font-size:10px}
-  .winner small {font-size:9px}
 }
 
-/* 再走ボタンは登録の前後で位置を固定する。 */
-.actions,.board-actions {flex-shrink:0;min-height:clamp(42px,9vh,74px)}
-.actions .register {border-color:var(--yellow);color:var(--yellow)}
-.actions .retry,.board-actions .retry {margin-left:auto}
-.board-actions {display:flex;align-items:center;gap:1.3vw;font-size:var(--text)}
-.auto-status [role=status] {display:grid;gap:.3vh}
-.auto-status [role=status] span {font-size:.88em}
-.auto-status strong,.board-actions strong {max-width:37vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-actions .retry {margin-left:auto}
+.board-actions {display:flex;flex-shrink:0;min-height:clamp(42px,9vh,74px);align-items:center;gap:1.3vw;font-size:var(--text)}
+.board-actions strong {max-width:37vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rename p {margin:.9em auto}
 .rename input {width:100%;min-height:42px}
 .rename [role=alert] {margin-top:.65em;color:#ffafa6}
 @media(max-height:340px) {
   .sheet.results,.sheet.board {gap:2vh}
-  .analysis {min-height:130px}
+  .analysis {min-height:127px}
+  .registration {row-gap:2px}
+  .registration [role=alert] {font-size:12px;line-height:1.25}
+  .record-bar {--control:46px;padding-block:7px}
+  .lap-list .retry {margin-top:1.8vh}
+  .telemetry {padding-block:1vh;gap:1vh}
   .popup {padding:1em}
   .popup footer {margin-top:.85em}
   .level {margin:.5em 0}
 }
-@media(max-width:620px) {
-  .actions .retry,.board-actions .retry {font-size:13px;padding-inline:.8em}
-  .actions .register,.edit-name {padding-inline:.6em;font-size:12px}
+@media(max-width:690px) {
+  .registration .register {font-size:16px;padding:0 .8em}
+  .registration input {padding-inline:.5em}
+  .registration input::placeholder {font-size:11px}
+  .record-bar {gap:2vw;padding-inline:1.5vw}
+  .board-actions .retry {font-size:13px;padding-inline:.8em}
+  .edit-name {padding-inline:.6em;font-size:12px}
 }

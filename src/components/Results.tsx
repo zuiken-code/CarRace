@@ -9,8 +9,8 @@ import { endpoint, driverName, message, subscribeName, personalBest, submit, typ
 
 const useDriverName = () => useSyncExternalStore(subscribeName,driverName)
 
-function Retry({retry}:{retry:()=>void}) {
-  return <button className="primary retry" onClick={retry}><Icon name="retry"/>もう一度走る</button>
+function Retry({retry,secondary=false,disabled=false}:{retry:()=>void,secondary?:boolean,disabled?:boolean}) {
+  return <button className={secondary?'glass retry':'primary retry'} onClick={retry} disabled={disabled}><Icon name="retry"/>もう一度走る</button>
 }
 
 export function Ranking({back,initial,retry}:{back:()=>void,initial:Mode,retry?:()=>void}) {
@@ -96,54 +96,65 @@ export function Results({result,home,retry,ranking}:Props) {
   function register(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const input = String(new FormData(e.currentTarget).get('name') ?? '').trim()
-    if (!input) { setError('名前を入力してください'); return }
+    if (!input) {
+      setError('名前を入力してください')
+      e.currentTarget.querySelector('input')?.focus()
+      return
+    }
     if (!pending) void save(input)
   }
 
   const sending = pending || (!!initialName && best<previous && !stored && !error && !!result.inputs.length)
+  const first = !name && result.inputs.length>0
   return <section className="sheet results">
     <div className="sheet-head">
-      <button className="glass square" onClick={home} aria-label="タイトルに戻る"><Icon name="back"/></button>
+      <button className="glass square" onClick={home} disabled={pending} aria-label="タイトルに戻る"><Icon name="back"/></button>
       <h2>{down?'山下り 完走':'サーキット 走行結果'}</h2>
-      <button className="glass" onClick={ranking} disabled={sending}><Icon name="trophy"/>ランキング</button>
+      <button className="glass" onClick={ranking} disabled={sending}>順位表を見る</button>
+    </div>
+    <div className="record-bar">
+      <div className="winner">
+        <small>{down?'FINISH TIME':'BEST LAP'}</small>
+        <strong>{clock(best)}</strong>
+      </div>
+      {first ? <form className="registration" onSubmit={register} noValidate>
+        <input name="name" aria-label="ドライバー名" placeholder="ドライバー名（12文字以内）"
+          required maxLength={12} autoComplete="off" enterKeyHint="send" readOnly={pending}
+          aria-invalid={!!error} aria-describedby={error?'register-error':undefined} onChange={()=>setError('')}/>
+        <button className="primary register" disabled={pending}>
+          <Icon name="trophy"/>{pending?'登録中…':'ランキングに登録'}
+        </button>
+        {error && <p id="register-error" role="alert">{error}</p>}
+      </form> : result.inputs.length===0 ? <span>30分を超える記録は送信できません</span> :
+        <div className="auto-status">
+          {error ? <><span role="alert">{error}</span><button className="glass" onClick={()=>void save(name)}>再送</button></> :
+            sending ? <span role="status">ランキングを更新中…</span> :
+            <>
+              <div role="status">
+                <strong>{!initialName && stored ? '✓ ランキングに登録しました'
+                  : stored?.ms===best ? '✓ 自己ベストを更新しました'
+                  : '自己ベスト　'+clock(stored?.ms ?? previous)}</strong>
+                <span>{name}</span>
+              </div>
+              <EditName name={name}/>
+            </>}
+        </div>}
     </div>
     <div className="analysis">
       <div className="lap-list">
-        <div className="winner"><small>{down?'FINISH':'BEST LAP'}</small><strong>{clock(best)}</strong></div>
         {down ? <>
           <div><span>コース全長</span><strong>{(mountain.length/1000).toFixed(2)} km</strong></div>
           <div><span>標高差</span><strong>{Math.round(-mountain.height(mountain.length))} m</strong></div>
           <div><span>最高速度</span><strong>{Math.round(KMH_PER_MPS*Math.max(...result.trace.map(p=>p.speed)))} km/h</strong></div>
           <div><span>自己ベスト</span><strong>{clock(Math.min(previous,best))}</strong></div>
         </> : result.laps.map((lap,i)=><div key={i} className={best===lap?'fastest':''}><span>LAP 0{i+1}</span><strong>{clock(lap)}</strong></div>)}
+        <Retry retry={retry} secondary={first} disabled={pending}/>
       </div>
       <div className="telemetry">
         <h3>{down?'山下りの走行ライン':'ベストラップの走行ライン'}</h3>
         <CourseMap mode={result.mode} trace={result.trace}/>
         <div className="scale">{SLOW_KMH} <b/> {MAX_KMH} km/h <span>● 制動開始</span></div>
       </div>
-    </div>
-    <div className="actions">
-      {result.inputs.length===0 ? <span>30分を超える記録は送信できません</span>
-        : name ? <div className="auto-status">
-          {error ? <><span>{error}</span><button className="glass" onClick={()=>void save(name)}>再送</button></> :
-            sending ? 'ランキングを更新中…' :
-            <>
-              <div role="status">
-                <strong>{name}</strong>
-                <span>{!initialName && stored ? '✓ ランキングに登録しました'
-                  : stored?.ms===best ? '✓ 自己ベストを更新しました'
-                  : '自己ベスト　'+clock(stored?.ms ?? previous)}</span>
-              </div>
-              <EditName name={name}/>
-            </>}
-        </div>
-        : <form onSubmit={register}>
-          <input name="name" aria-label="ドライバー名" placeholder="ドライバー名（12文字以内）" required maxLength={12} autoComplete="off" onChange={()=>setError('')}/>
-          <button className="glass register" disabled={pending}>{pending?'送信中…':'ランキング登録'}</button>
-          {error && <p role="alert">{error}</p>}
-        </form>}
-      <Retry retry={retry}/>
     </div>
   </section>
 }

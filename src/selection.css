@@ -87,8 +87,6 @@
 .board .list ol {margin:0}
 .board .empty {flex:1;height:auto}
 .board-label {color:#d3d9e3;font-size:clamp(11px,2.2vh,19px);margin:2vh 0;letter-spacing:.06em}
-.auto-status {display:flex;gap:1em;align-items:center;font-size:var(--text)}
-.actions strong {font-size:clamp(12px,2.4vh,21px)}
 .right-hud .map.mountain {width:min(12.8vw,24vh)}
 .course-info .map.mountain {width:min(7vw,11vh)}
 .veil {gap:3vh}
